@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Expense Tracker{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Dashboard</h3>
+  <a class="btn btn-outline-secondary" href="/">Back</a>
+</div>
+
+<!-- Filters -->
+<div class="card p-3 mb-3">
+  <form class="row g-2 align-items-end" method="get" action="/dashboard">
+    <div class="col-md-4">
+      <label class="form-label">Month</label>
+      <input type="month" class="form-control" name="month" value="{{ month }}">
+    </div>
+
+    <div class="col-md-5">
+      <label class="form-label">Category</label>
+      <select class="form-select" name="category">
+        <option value="">All Categories</option>
+        {% for c in categories %}
+          <option value="{{ c }}" {{ 'selected' if c==selected_category else '' }}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <button class="btn btn-primary w-100" type="submit">Apply Filter</button>
+    </div>
+  </form>
+</div>
+
+<!-- Summary cards -->
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <div class="text-muted">Total Spent</div>
+      <div class="fs-3 fw-bold">${{ "%.2f"|format(total) }}</div>
+      <div class="small text-muted">Based on current filter</div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <div class="text-muted">Top Category</div>
+          <div class="fs-5 fw-semibold">
+            {% if by_category and by_category|length > 0 %}
+              {{ by_category[0].category }}
+            {% else %}
+              N/A
+            {% endif %}
+          </div>
+        </div>
+        <div class="text-end">
+          <div class="text-muted">Amount</div>
+          <div class="fs-5 fw-bold">
+            {% if by_category and by_category|length > 0 %}
+              ${{ "%.2f"|format(by_category[0].total) }}
+            {% else %}
+              $0.00
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="small text-muted mt-2">Highest spending category in this view.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Chart + Table -->
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="mb-0">Spending Chart</h5>
+        <span class="text-muted small">By Category</span>
+      </div>
+      <canvas id="catChart"></canvas>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="mb-0">Category Totals</h5>
+        <span class="text-muted small">Summary</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-sm table-striped align-middle mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>Category</th>
+              <th class="text-end">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if by_category %}
+              {% for row in by_category %}
+              <tr>
+                <td>{{ row.category }}</td>
+                <td class="text-end">${{ "%.2f"|format(row.total) }}</td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr>
+                <td colspan="2" class="text-center text-muted py-3">No data for this filter.</td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const labels = [{% for r in by_category %}"{{ r.category }}"{% if not loop.last %}, {% endif %}{% endfor %}];
+  const data = [{% for r in by_category %}{{ r.total }}{% if not loop.last %}, {% endif %}{% endfor %}];
+
+  if (labels.length > 0) {
+    new Chart(document.getElementById("catChart"), {
+      type: "bar",
+      data: {
+        labels: labels,
+        datasets: [{ label: "Spending by Category", data: data }]
+      }
+    });
+  }
+</script>
+{% endblock %}

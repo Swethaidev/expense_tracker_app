@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Edit Expense - Expense Tracker{% endblock %}
+{% block page_title %}Edit Expense{% endblock %}
+
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Edit Expense</h3>
+  <a class="btn btn-outline-secondary" href="/">Back</a>
+</div>
+
+<div class="card p-4">
+  <h5 class="mb-3">Update Expense Details</h5>
+
+  <form class="row g-3" action="/update/{{ expense.id }}" method="post">
+
+    <div class="col-md-3">
+      <label class="form-label">Date</label>
+      <input class="form-control" type="date" name="exp_date"
+             value="{{ expense.exp_date }}" required>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Title</label>
+      <input class="form-control" type="text" name="title"
+             value="{{ expense.title }}" required>
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label">Amount</label>
+      <input class="form-control" type="number" step="0.01" name="amount"
+             value="{{ expense.amount }}" required>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Category</label>
+      <select class="form-select" name="category" required>
+        <option {{ 'selected' if expense.category=='Food' else '' }}>Food</option>
+        <option {{ 'selected' if expense.category=='Transport' else '' }}>Transport</option>
+        <option {{ 'selected' if expense.category=='Bills' else '' }}>Bills</option>
+        <option {{ 'selected' if expense.category=='Shopping' else '' }}>Shopping</option>
+        <option {{ 'selected' if expense.category=='Health' else '' }}>Health</option>
+        <option {{ 'selected' if expense.category=='Other' else '' }}>Other</option>
+      </select>
+    </div>
+
+    <div class="col-12 d-flex gap-2 mt-3">
+      <button class="btn btn-primary" type="submit">Update Expense</button>
+      <a class="btn btn-outline-secondary" href="/">Cancel</a>
+    </div>
+
+  </form>
+</div>
+{% endblock %}

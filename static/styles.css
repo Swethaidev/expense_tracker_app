@@ -1,0 +1,88 @@
+/* Professional theme (forces override over Bootstrap) */
+
+:root{
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --muted: #64748b;
+}
+
+body{
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* Navbar */
+.navbar{
+  background: linear-gradient(90deg, #0f172a, #1e293b) !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15) !important;
+}
+
+/* Page header */
+.page-header{
+  background: linear-gradient(180deg, rgba(37,99,235,0.10), rgba(255,255,255,0)) !important;
+  border-bottom: 1px solid rgba(0,0,0,0.06) !important;
+}
+
+/* Cards */
+.card{
+  border: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.08) !important;
+}
+
+/* Buttons */
+.btn-primary{
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.btn-primary:hover{
+  background-color: var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+}
+.btn-outline-primary{
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.btn-outline-primary:hover{
+  background-color: var(--primary) !important;
+  color: #fff !important;
+}
+.btn-outline-danger{
+  color: var(--danger) !important;
+  border-color: var(--danger) !important;
+}
+.btn-outline-danger:hover{
+  background-color: var(--danger) !important;
+  color: #fff !important;
+}
+
+/* Inputs */
+.form-control, .form-select{
+  border-radius: 12px !important;
+  border: 1px solid #cbd5f5 !important;
+}
+.form-control:focus, .form-select:focus{
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 0.2rem rgba(37,99,235,0.25) !important;
+}
+
+/* Table header */
+.table thead.table-dark th{
+  background-color: #0f172a !important;
+  color: #fff !important;
+}
+
+/* Badges */
+.text-bg-success{ background-color: var(--success) !important; }
+.text-bg-danger{ background-color: var(--danger) !important; }
+.text-bg-primary{ background-color: var(--primary) !important; }
+.text-bg-secondary{ background-color: #475569 !important; }
+
+/* Footer */
+footer{
+  background: #f1f5f9 !important;
+}
